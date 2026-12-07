@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #0B0C0F;
+  --color-charcoal: #13151B;
+  --color-surface: #1A1D25;
+  --color-cream: #F5F3EE;
+  --color-silver: #A8B0BC;
+  --color-electric: #3B82F6;
+  --color-electric-deep: #2563EB;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #0B0C0F;
+    color: #F5F3EE;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+/* Studio Perspective & 3D Depth Utilities */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.studio-hairline {
+  border-color: rgba(212, 216, 224, 0.11);
+}
+
+.studio-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(212, 216, 224, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(212, 216, 224, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 7s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float-slow {
+    animation: none !important;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
